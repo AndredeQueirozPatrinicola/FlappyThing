@@ -3,7 +3,8 @@ import { Vector2 } from '../andevengine/math/Vector2'
 import { Input } from "../andevengine/input/Input";
 
 
-const GRAVITY_FORCE = 25
+const GRAVITY_FORCE = 1500
+const PIPE_SPEED = 240
 const getRandom = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 export type FlappyThingOptions = {
@@ -209,9 +210,9 @@ export class Pipe extends CollidableObject
     }
 
     public update(dt: number){
-        this.velocity.x = 1;
+        this.velocity.x = -PIPE_SPEED;
 
-        this.position.pos.x = this.position.pos.x + this.velocity.x - 300 * dt;
+        this.position.pos.x = this.position.pos.x + this.velocity.x * dt;
     }
 }
 
@@ -367,7 +368,7 @@ export class Thing extends CollidableObject
     private input: Input;
     private canvas: HTMLCanvasElement
 
-    private JUMP_FORCE = 3;
+    private JUMP_FORCE = 180;
 
     private game: FlappyThing;
 
@@ -391,7 +392,7 @@ export class Thing extends CollidableObject
                 this.velocity.y = -this.JUMP_FORCE;
             }
 
-            this.position.pos.y = this.position.pos.y + this.velocity.y;
+            this.position.pos.y = this.position.pos.y + this.velocity.y * dt;
         }
     }
 
